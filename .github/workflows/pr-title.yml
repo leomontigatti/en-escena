@@ -10,12 +10,11 @@
 # `ci.yml` would re-run the full suite — build, four Postgres shards — every time
 # a PR description is edited.
 #
-# Body edits skip the job (the `if:` below): they re-ran it hundreds of times on
-# an unchanged title. A skipped job reports a success under its name, so a
-# skipped run takes another name and `pr-title` keeps the verdict of the last
-# run that read the title: a red title stays red through a body edit. GitHub
-# does not evaluate a skipped job's `name:`, so that check shows the raw
-# expression (seen on #1693); evaluated or not, it is never `pr-title`.
+# Every run checks the title, body edits included. A skipped job would report the
+# required context as success over a failed title, and a skipped job under another
+# name leaves the newest run without `pr-title`: the merge box reads only that run,
+# so the context reads "Expected" and blocks the merge, and re-running an older
+# passing run does not clear it (#1863). The extra runs on body edits are the cost.
 #
 # No bot skip. `github.event.pull_request.user.type == 'Bot'` would be the place
 # for it, but every PR here is opened under a user token, and a skip nobody
@@ -38,19 +37,13 @@ on:
 permissions:
   contents: read
 
-# A skipped run gets its own group: in the shared one, a body edit right after
-# `gh pr create` would cancel the run that checks the title, and report green.
-concurrency:
-  group: pr-title-${{ github.event.pull_request.number }}-${{ github.event.action == 'edited' && github.event.changes.title == null && github.event.changes.base == null && 'skip' || 'check' }}
-  cancel-in-progress: true
+# No `concurrency`: GitHub does not order runs entering a group, so an older run
+# could cancel the newest one and leave its `pr-title` cancelled. The runs are
+# short enough to overlap.
 
 jobs:
   pr-title:
-    # `changes` names only what the edit changed: `title.from` on a rename,
-    # `base` when a stacked PR is retargeted onto `master`, which is its first
-    # run here.
-    name: ${{ github.event.action == 'edited' && github.event.changes.title == null && github.event.changes.base == null && 'pr-title (title unchanged)' || 'pr-title' }}
-    if: github.event.action != 'edited' || github.event.changes.title != null || github.event.changes.base != null
+    name: pr-title
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
