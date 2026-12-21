@@ -103,8 +103,21 @@ jobs:
       - run: pnpm check:docs-tests
       # Every label a workflow, script or skill names exists (#1116). Labels
       # match as exact strings, and a typo in an `--add-label` otherwise
-      # surfaces only as a refused edit when the command runs.
+      # surfaces only as a refused edit when the command runs. The managed
+      # names come from the shared workflow's `labels/sync.py --names`, so the
+      # step fetches leomontigatti/agent-workflow at the commit the
+      # review-record action pins (one pin, bumped in review-record.yml) into
+      # the runner's temp directory, beside the project's checkout.
+      - name: Fetch the shared label set
+        run: |
+          ref=$(grep -oE 'agent-workflow/actions/review-record@[0-9a-f]{40}' .github/workflows/review-record.yml | cut -d@ -f2)
+          test -n "$ref"
+          git init -q "$RUNNER_TEMP/agent-workflow"
+          git -C "$RUNNER_TEMP/agent-workflow" fetch -q --depth 1 https://github.com/leomontigatti/agent-workflow "$ref"
+          git -C "$RUNNER_TEMP/agent-workflow" checkout -q FETCH_HEAD
       - run: pnpm check:labels
+        env:
+          AGENT_WORKFLOW_DIR: ${{ runner.temp }}/agent-workflow
       # Type assertions only fall: each file's count matches its allowlist entry,
       # no entry rises above origin/master's, and the lint override names exactly
       # the listed files (docs/agents/coding-standards.md § Type assertions).

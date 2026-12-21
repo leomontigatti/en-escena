@@ -60,7 +60,6 @@ Weekly architecture review of leomontigatti/en-escena. This run is unattended: t
    - Out of Scope (specific)
    - Further Notes (open questions and risks). End it with a `### Documentation drift` list of any current-state doc you read that the code contradicts: the doc, its claim, the file that contradicts it. Don't hunt for drift; just report what you ran into.
 6. Publish it:
-   - Create the two labels only if they are missing; never overwrite existing ones: `gh label list --search source:architecture-review` / `gh label list --search needs-triage`, and `gh label create <name>` only for a missing one (`--color 5319E7` for source:architecture-review).
    - `gh issue create --title "<title>" --body-file <file> --label source:architecture-review --label needs-triage`
 7. End with the issue URL (or "skipped" and why), your pick, and the candidates you weighed.
 ```
@@ -77,7 +76,7 @@ Weekly architecture review of leomontigatti/en-escena. This run is unattended: t
 
 ## The label
 
-`source:architecture-review` is listed, with colour and description, in the `provenance` group of
-[`.github/labels.json`](../../.github/labels.json), and `pnpm labels:sync` creates or updates it
-in the repo (it never deletes). The prompt creates it only when it is missing, so the file's
-colour is the one that holds.
+`source:architecture-review` is in the shared label set (`~/.agents/workflow/labels/README.md`):
+the run lists its earlier proposals by it, so it stays after triage and after closing. A PRD that
+documents a confirmed defect carries `bug` next to `refactor`; when the defect is cheap and the
+PRD is large, extract it into its own `bug` issue so it can ship alone.

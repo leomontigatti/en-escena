@@ -59,8 +59,8 @@ changing how the code is written.
   strict branch protection. Label Behind now covers every non-bot branch, not
   only `agent/*`.
 - **Promote Queued** still lifts a blocked issue when its blockers close, but
-  to `ready-for-agent` — the triage label a session grabs from — instead of a
-  trigger that no longer exists. It therefore needs no PAT.
+  to the triage label a session grabbed from (retired: see the 2026-12-21
+  amendment) instead of a trigger that no longer exists. It therefore needs no PAT.
 - **Architecture Review** proposes one PRD per weekday. It spends quota; the
   user can pause its schedule without touching this decision.
 
@@ -179,5 +179,17 @@ project only through the files its `contract.md` lists. This repo keeps its fact
 (`AGENTS.md` names them). The decision stands: implementation runs in a local T3 Code session.
 The record of where each skill came from (`docs/agents/vendored-skills.md`) is deleted; the
 shared repo's `NOTICE` and `upstreams/` hold it.
+
+## Amendment (2026-12-21): the labels are shared, and triaged means ready
+
+The repo's labels are now the set every project shares, in leomontigatti/agent-workflow
+(`~/.agents/workflow/labels/README.md`), applied by its `labels/sync.py`. `.github/labels.json`
+and `pnpm labels:sync` are deleted: this repo has no extras. The sync deletes every label outside
+the set, so the retired `agent:*` labels the sections above leave on GitHub go with it.
+
+No label marks an issue as grabbable any more. **Triaged means ready**: a triaged issue (one
+`priority:*`, at least one type) without `question` is ready for an agent; a decision Leo owes
+adds `question`; hands-on work is assigned to Leo, not labelled. The decision stands: a session
+picks the issue up from the queue the shared README gives, and no label starts a run.
 
 Governs: `t3.json`, `.agents/hooks/`

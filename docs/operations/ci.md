@@ -49,6 +49,9 @@ protection, so making a job required is a human step in the repo settings.
   reviewed one. Its own file for the same `edited` reason; it skips drafts and
   Dependabot's PRs. The action is pinned to a commit of
   leomontigatti/agent-workflow; bump the SHA to take a change to its rules.
+  The same pin is the shared label set `static-checks` fetches for
+  `check:labels`: the step reads the SHA from `review-record.yml` and runs that
+  commit's `labels/sync.py --names` with the project as the current directory.
 
 The commit gate before any of these is `.husky/pre-commit`: gitleaks on the
 staged diff, `lint-staged`, `check:comment-language`, `typecheck`,
