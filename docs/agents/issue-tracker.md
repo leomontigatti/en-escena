@@ -42,7 +42,7 @@ The label set, triage and the queue are shared: `~/.agents/workflow/labels/READM
 **Triaged means ready.** A triaged issue (one `priority:*`, at least one type) without `question`
 is ready for an agent; a decision Leo owes adds `question`; hands-on work is assigned to Leo, not
 labelled. `python3 -I ~/.agents/workflow/labels/sync.py` applies the set to the repo: it deletes
-every other label, stripping it from the issues it marks, so run it with `--dry-run` first and
+every other label but Dependabot's, stripping it from the issues it marks, so run it with `--dry-run` first and
 relabel those issues before applying it, as the README says. `pnpm check:labels` fails CI when
 a workflow, script or doc names a label it does not manage ([scripts](../operations/scripts.md#validation)).
 This repo has no extra labels.
