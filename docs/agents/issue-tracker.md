@@ -41,9 +41,11 @@ their sub-issues keep their own templates
 The label set, triage and the queue are shared: `~/.agents/workflow/labels/README.md`.
 **Triaged means ready.** A triaged issue (one `priority:*`, at least one type) without `question`
 is ready for an agent; a decision Leo owes adds `question`; hands-on work is assigned to Leo, not
-labelled. `python3 -I ~/.agents/workflow/labels/sync.py` applies the set to the repo, and
-`pnpm check:labels` fails CI when a workflow, script or doc names a label it does not manage
-([scripts](../operations/scripts.md#validation)). This repo has no extra labels.
+labelled. `python3 -I ~/.agents/workflow/labels/sync.py` applies the set to the repo: it deletes
+every other label, stripping it from the issues it marks, so run it with `--dry-run` first and
+relabel those issues before applying it, as the README says. `pnpm check:labels` fails CI when
+a workflow, script or doc names a label it does not manage ([scripts](../operations/scripts.md#validation)).
+This repo has no extra labels.
 
 **`priority:urgent`** here: it breaks money, data or the live event, or the next event cannot
 run without it. It is empty outside the run-up to an event. Dated work also goes in a milestone

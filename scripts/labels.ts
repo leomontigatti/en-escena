@@ -22,7 +22,13 @@ export function readKnownLabelNames(
   const result = spawnSync(
     "python3",
     ["-I", path.join(workflowDirectory, "labels", "sync.py"), "--names"],
-    { cwd: options.rootDirectory ?? process.cwd(), encoding: "utf8" },
+    {
+      cwd: options.rootDirectory ?? process.cwd(),
+      encoding: "utf8",
+      // With GH_REPO set the sync reads the extras from that repo's default
+      // branch; the check is about this checkout's.
+      env: { ...process.env, GH_REPO: undefined },
+    },
   );
 
   if (result.error) {

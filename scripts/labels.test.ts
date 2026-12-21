@@ -35,6 +35,29 @@ describe("known label names", () => {
     ).toEqual(["bug", "priority:next", `cwd:${path.basename(project)}`]);
   });
 
+  // With GH_REPO set the shared sync reads the extras from that repo's default
+  // branch instead of this checkout, so a variable exported for other gh work
+  // would check this branch against another branch's labels.
+  test("are read from the checkout even when GH_REPO names a repo", () => {
+    const workflowDirectory = sharedCheckout(
+      "import os\nprint(os.environ.get('GH_REPO', 'checkout'))",
+    );
+    const previous = process.env.GH_REPO;
+    process.env.GH_REPO = "someone/elsewhere";
+
+    try {
+      expect(
+        readKnownLabelNames({ rootDirectory: tmpdir(), workflowDirectory }),
+      ).toEqual(["checkout"]);
+    } finally {
+      if (previous === undefined) {
+        delete process.env.GH_REPO;
+      } else {
+        process.env.GH_REPO = previous;
+      }
+    }
+  });
+
   test("fail with the sync's own error when it refuses the extras", () => {
     const workflowDirectory = sharedCheckout(
       [
