@@ -30,6 +30,8 @@ Skill tool with X" means open `~/.agents/skills/X/SKILL.md` and follow it.
 - **Implementing** (a feature, a fix, any code change): call the Skill tool with
   "implement" before editing. Where work starts and what this repo adds to the shared
   thread rules: [workflows.md](docs/agents/workflows.md).
+- **Merging** follows the shared merge grant,
+  `~/.agents/workflow/skills/babysit-pr/MERGE-GRANT.md`; every other merge is the owner's.
 - **Validation**: [validation.md](docs/agents/validation.md) is the whole surface; check
   [scripts.md](docs/operations/scripts.md) before running a command it does not list.
 - **Subagents**: reviewers spawn as "Spawning a reviewer" in the `code-review` skill says,
